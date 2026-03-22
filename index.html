@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tic Tac Toe</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f2f2f2;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .status {
+      font-size: 20px;
+      margin: 15px;
+      font-weight: bold;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      font-size: 30px;
+      cursor: pointer;
+      background: white;
+      border: 2px solid black;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: blue;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎮 Tic Tac Toe</h1>
+
+<div class="status" id="status">Click Start Game</div>
+
+<button onclick="startGame()">Start Game</button>
+
+<div class="board" id="board"></div>
+
+<button onclick="restartGame()">Restart</button>
+
+<script>
+let board = ["","","","","","","","",""];
+let currentPlayer = "X";
+let gameStarted = false;
+let gameOver = false;
+
+function createBoard() {
+  const boardDiv = document.getElementById("board");
+  boardDiv.innerHTML = "";
+
+  board.forEach((val, i) => {
+    let btn = document.createElement("button");
+    btn.className = "cell";
+    btn.innerText = val;
+    btn.onclick = () => makeMove(i);
+    boardDiv.appendChild(btn);
+  });
+}
+
+function startGame() {
+  gameStarted = true;
+  document.getElementById("status").innerText = "Player 1 Turn (X)";
+  createBoard();
+}
+
+function makeMove(i) {
+  if (!gameStarted || gameOver || board[i] !== "") return;
+
+  board[i] = currentPlayer;
+  createBoard();
+
+  if (checkWinner()) {
+    document.getElementById("status").innerText =
+      "🎉 Player " + (currentPlayer === "X" ? "1" : "2") + " Wins!";
+    gameOver = true;
+    return;
+  }
+
+  if (!board.includes("")) {
+    document.getElementById("status").innerText = "Draw Game!";
+    gameOver = true;
+    return;
+  }
+
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+  document.getElementById("status").innerText =
+    "Player " + (currentPlayer === "X" ? "1" : "2") + " Turn (" + currentPlayer + ")";
+}
+
+function checkWinner() {
+  const win = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  return win.some(c =>
+    c.every(i => board[i] === currentPlayer)
+  );
+}
+
+function restartGame() {
+  board = ["","","","","","","","",""];
+  currentPlayer = "X";
+  gameStarted = false;
+  gameOver = false;
+  document.getElementById("status").innerText = "Click Start Game";
+  createBoard();
+}
+</script>
+
+</body>
+</html>
